@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
 import 'package:get/get_connect/http/src/utils/utils.dart';
+import 'package:ionicons/ionicons.dart';
+import 'package:mobile_1_2/app/routes/app_pages.dart';
 
 import '../controllers/login_controller.dart';
 
@@ -11,65 +13,130 @@ class LoginView extends GetView<LoginController> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.blue[100],
-      appBar: AppBar(
-        title: const Text('LoginView'),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: const Text('LoginView'), centerTitle: true),
       body: Container(
-        margin: EdgeInsets.all(Get.height * 0.1),
+        margin: context.isPhone
+            ? EdgeInsets.all(Get.width * 0.1)
+            : EdgeInsets.all(Get.height * 0.1),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(50),
+          borderRadius: BorderRadius.circular(50), 
           color: Colors.white,
         ),
         child: Row(
           children: [
+            // biru
+            !context.isPhone
+                ? Expanded(
+                    child: Container(
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.only(
+                          topLeft: Radius.circular(50),
+                          bottomLeft: Radius.circular(50),
+                        ),
+                        color: Colors.blue,
+                      ),
+                      child: Padding(
+                        padding: EdgeInsets.all(20.0),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              'Welcome',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 70,
+                              ),
+                            ),
+                            Text(
+                              'Please Sign in',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 30,
+                              ),
+                            ),
+                            Text(
+                              'Start Journey With Us',
+                              style: TextStyle(
+                                color: Colors.white,
+                                fontSize: 20,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  )
+                : const SizedBox(),
+            // putih
             Expanded(
-              child:Container(
+              child: Container(
                 decoration: BoxDecoration(
-                  borderRadius: BorderRadius.only(topLeft: Radius.circular(50),
-                  bottomLeft: Radius.circular(50)
+                  borderRadius: context.isPhone
+                  ? BorderRadius.circular(50)
+                  : const BorderRadius.only(
+                    topLeft: Radius.circular(50),
+                    topRight: Radius.circular(50),
                   ),
-                  color: Colors.blue,
+                  color: Colors.white,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Text('Welcome',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 70,
-                      ),
+                    context.isPhone
+                        ? Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: const [
+                              Text(
+                                'Welcome',
+                                style: TextStyle(
+                                  color: Colors.grey,
+                                  fontSize: 40,
+                                ),
+                              ),
+                              Text(
+                                'Please Sign in',
+                                style: TextStyle(
+                                  color: Colors.grey,
+                                  fontSize: 20,
+                                ),
+                              ),
+                              Text(
+                                'Start Journey With Us',
+                                style: TextStyle(
+                                  color: Colors.grey,
+                                  fontSize: 10,
+                                ),
+                              ),
+                            ],
+                          )
+                        : SizedBox(),
+
+                    Image.asset(
+                      'assets/images/login.jpg',
+                      height: context.isPhone
+                          ? Get.height * 0.3
+                          : Get.height * 0.5,
                     ),
-                    Text('Please Sign in',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 30,
+
+                    FloatingActionButton.extended(
+                      onPressed: () => Get.toNamed(Routes.HOME),
+                      backgroundColor: Colors.blueAccent,
+                      label: Text(
+                        'Sign in With Google Us',
+                        style: TextStyle(color: Colors.white),
                       ),
-                    ),
-                    Text('Start Journey With Us',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 20,
-                      ),
+                      icon: Icon(Ionicons.logoGoogle, color: Colors.white),
                     ),
                   ],
                 ),
-              )
+              ),
             ),
-            Expanded(
-              child: Container(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.only(topRight: Radius.circular(50),
-                  bottomRight: Radius.circular(50)
-                  ),
-                  color: Colors.white,
-                ),
-              )
-              )
           ],
         ),
-      )
+      ),
     );
   }
 }
