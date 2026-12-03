@@ -1,3 +1,4 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 
 import 'package:get/get.dart';
@@ -13,13 +14,14 @@ class LoginView extends GetView<LoginController> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.blue[100],
-      appBar: AppBar(title: const Text('LoginView'), centerTitle: true),
-      body: Container(
+
+      body:
+      Container(
         margin: context.isPhone
-            ? EdgeInsets.all(Get.width * 0.1)
+            ? EdgeInsets.all(30)
             : EdgeInsets.all(Get.height * 0.1),
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(50), 
+          borderRadius: BorderRadius.circular(50),
           color: Colors.white,
         ),
         child: Row(
@@ -73,34 +75,36 @@ class LoginView extends GetView<LoginController> {
               child: Container(
                 decoration: BoxDecoration(
                   borderRadius: context.isPhone
-                  ? BorderRadius.circular(50)
-                  : const BorderRadius.only(
-                    topLeft: Radius.circular(50),
-                    topRight: Radius.circular(50),
-                  ),
+                      ? BorderRadius.circular(50)
+                      : const BorderRadius.only(
+                          topRight: Radius.circular(50),
+                          bottomRight: Radius.circular(50),
+                        ),
                   color: Colors.white,
                 ),
+
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     context.isPhone
                         ? Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: const [
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            children: [
                               Text(
                                 'Welcome',
                                 style: TextStyle(
-                                  color: Colors.grey,
-                                  fontSize: 40,
+                                  color: Colors.blue,
+                                  fontSize: 60,
                                 ),
                               ),
+                              SizedBox(height: 20),
                               Text(
                                 'Please Sign in',
                                 style: TextStyle(
                                   color: Colors.grey,
-                                  fontSize: 20,
+                                  fontSize: 25,
                                 ),
                               ),
                               Text(
@@ -114,12 +118,14 @@ class LoginView extends GetView<LoginController> {
                           )
                         : SizedBox(),
 
+                    SizedBox(height: 20),
                     Image.asset(
                       'assets/images/login.jpg',
                       height: context.isPhone
-                          ? Get.height * 0.3
+                          ? Get.height * 0.34
                           : Get.height * 0.5,
                     ),
+                    SizedBox(height: 80),
 
                     FloatingActionButton.extended(
                       onPressed: () => Get.toNamed(Routes.HOME),
