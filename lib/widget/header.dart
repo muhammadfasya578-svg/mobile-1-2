@@ -12,11 +12,14 @@ class Header extends StatelessWidget {
   Widget build(BuildContext context) {
     return Padding(
       padding: const EdgeInsets.all(20),
-      child: Row(
+      child:
+      !context.isPhone?
+      Row(
         children: [
           Expanded(
             flex: 2,
-            child: TextField(
+            child:
+            TextField(
               onChanged: (v) => print(v),
               decoration: InputDecoration(
                 hintText: 'Search',
@@ -40,7 +43,7 @@ class Header extends StatelessWidget {
                   borderRadius: BorderRadius.circular(30),
                 ),
               ),
-            ),
+            )
           ),
           Expanded(
               flex: 1,
@@ -50,7 +53,8 @@ class Header extends StatelessWidget {
                   children: [
                     Expanded(
                       flex: 1,
-                      child: Row(
+                      child:
+                      Row(
                         mainAxisAlignment: MainAxisAlignment.end,
                         children: [
                           InkWell(
@@ -74,9 +78,6 @@ class Header extends StatelessWidget {
                         ],
                       ),
                     ),
-
-                    SizedBox(width: 20,),
-
                     SizedBox(width: 20,),
                     SizedBox(
                       width: 190,
@@ -93,10 +94,36 @@ class Header extends StatelessWidget {
                         ),
                         icon: Icon(Ionicons.add,color: Colors.white,size: 17,),
                       ),
-                    )
+                    ),
                   ],
                 ),
               )
+          ),
+        ],
+      ):
+      Row(
+        children: [
+          IconButton(
+            onPressed: () {},
+            icon: const Icon(Icons.camera_alt, color: Colors.black, size: 35),
+          ),
+          const Spacer(),
+          const Text(
+            'Flutter',
+            style: TextStyle(fontSize: 22, color: Colors.grey, fontWeight: FontWeight.bold),
+          ),
+          const Text(
+            '.Dev',
+            style: TextStyle(fontSize: 22, color: Colors.blue, fontWeight: FontWeight.bold),
+          ),
+          const Spacer(),
+          IconButton(
+            onPressed: () {},
+            icon: const Icon(Icons.live_tv, color: Colors.black, size: 35),
+          ),
+          IconButton(
+            onPressed: () {},
+            icon: const Icon(Ionicons.paperPlane, color: Colors.black, size: 35),
           ),
         ],
       ),

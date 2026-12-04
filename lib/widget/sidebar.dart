@@ -206,16 +206,16 @@ class Sidebar extends StatelessWidget {
           _menuItem(
             route: 'home',
             title: 'Home',
-            activeIcon: Icons.desktop_windows,
+            activeIcon: Icons.home,
             inactiveIcon: Icons.desktop_windows_outlined,
-            onTap: () {},
+            onTap: () => Get.toNamed(Routes.HOME),
           ),
           _menuItem(
             route: 'dashboard',
             title: 'Dashboard',
             activeIcon: Icons.dashboard,
             inactiveIcon: Icons.dashboard_outlined,
-            onTap: () {},
+            onTap: () => Get.toNamed(Routes.DASHBOARD),
           ),
           _menuItem(
             route: 'task',
